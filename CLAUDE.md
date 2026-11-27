@@ -1,6 +1,6 @@
 # History activities: handover for Claude Code
 
-This repo holds whole-class History activities for the **interactive whiteboard**, made by Simon for Jenny's History department at CNS (City of Norwich School) and for teachers at Broadland High Ormiston Academy. Read this file before making any change.
+This repo holds reusable History activities and resource makers, made by Simon for Jenny's History department at CNS (City of Norwich School) and for teachers at Broadland High Ormiston Academy. The first is a whole-class **interactive whiteboard** activity (the living graph). Others will follow, such as a role-play card maker, worksheet makers and Do now makers. Read this file before making any change.
 
 ## Where things live
 
@@ -19,12 +19,14 @@ This repo holds whole-class History activities for the **interactive whiteboard*
 | `living-graph/index.html` | Living graph: reveal events one at a time, score each from −5 to +5, build the graph together |
 | `README.md` | Short public description of the site. Add each new activity to its list. |
 
-## Who uses it and how
+## Kinds of activity
 
-- **Teachers run activities at the front on the interactive whiteboard. Pupils don't have devices.** Design every activity as a whole-class activity the teacher drives: one thing at a time, big touch targets (at least 48px), and text readable from the back of the room (body at least 20pt equivalent; use `rem` sizes that scale with the screen, as the living graph does).
-- Pupils respond on **mini whiteboards** or by talking; the teacher records the class's answer on the board.
-- Offer a **printable handout** for books when the activity has something to write or draw, and a **Copy picture** (PNG) so the teacher can paste the result into slides or a worksheet.
-- Keyboard and clicker support: Right/Left and Page Down/Page Up move between steps.
+The users are **teachers**. Pupils don't have devices, so anything pupils see is either on the board or on paper. Decide which kind a new activity is, and follow its rules as well as the "Every activity must have" rules below.
+
+- **Board activities** (like the living graph): the teacher runs them at the front on the interactive whiteboard. Show one thing at a time, with big touch targets (at least 48px) and text readable from the back of the room (body at least 20pt equivalent; use `rem` sizes that scale with the screen, as the living graph does). Pupils respond on **mini whiteboards** or by talking, and the teacher records the class's answer. Support keyboard and clicker: Right/Left and Page Down/Page Up move between steps. Offer a handout for books where there is something to write or draw, and a **Copy picture** (PNG) of the result.
+- **Print makers** (e.g. role-play cards, worksheets, evidence packs): the teacher fills in a form or editor on their own computer and gets **A4 pages to print**, with a live preview that matches the printout. Printouts are black on white, survive photocopying, use cut lines and numbering where cards are cut out, and never put text below 12pt. Printing works on GitHub Pages with `window.print()` and `@media print` styles.
+- **Slide makers** (e.g. Do now makers): the teacher fills in content and gets slides for the board in each school's format: **CNS slides are 4:3** (the Humanities standardised format: Do now with date, three steps, Catch up now and +1 challenge); **Broadland slides are 16:9**. Show the slides in the page in present mode, and offer a picture of each slide to paste into PowerPoint. Only add a `.pptx` export if Simon asks.
+- If an activity doesn't fit one kind, choose the closest and say which in its card description.
 
 ## Every activity must have
 
@@ -95,7 +97,7 @@ Each activity lives in its own folder with an `index.html`, and gets one card on
   <svg …>a small, simple picture of the activity</svg>
   <div>
     <h2>Living graph</h2>
-    <p>One or two sentences on what the class does and what the teacher gets.</p>
+    <p>One or two sentences: what the teacher or class does with it, and what the teacher gets (a board activity, printable cards, slides…).</p>
     <div class="links"><a class="btn bh" href="living-graph/#broadland">Broadland style</a><a class="btn cns" href="living-graph/#cns">CNS style</a></div>
   </div>
 </section>
@@ -107,9 +109,9 @@ Each activity lives in its own folder with an `index.html`, and gets one card on
 
 ## Definition of done
 
-1. The activity works on a 1920×1080 board and on a phone, in **both** school styles, in light and dark mode, with no console errors.
+1. The activity works in **both** school styles, in light and dark mode, with no console errors, on the screens its kind is used on: a 1920×1080 board for board activities and slide makers, and a laptop screen for print makers. The page shouldn't break on a phone either.
 2. Download an activity, import the file again, and confirm it comes back intact. Check that the share code also works.
-3. The handout prints cleanly on A4 (on GitHub Pages; the Claude viewer blocks printing), and Copy picture gives a readable PNG.
+3. Whatever it produces comes out right: printouts are clean on A4 (test on GitHub Pages, since the Claude viewer blocks printing), slides fit their 4:3 or 16:9 frame with no text below the school's minimum, and Copy picture gives a readable PNG.
 4. `index.html` has a card with both links, `README.md` lists the activity, and **every** home page link opens a real page.
 5. Commit with a clear message and push to `main`. About a minute later, open the live home page and both style links, and check they load.
 6. Give Simon the two live links.
