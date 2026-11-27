@@ -2,7 +2,7 @@
 
 Reusable whole-class History activities for the interactive whiteboard, in Broadland High and CNS (City of Norwich School) Humanities styles.
 
-**Site:** https://notsofastmatey.github.io/history-activities/
+**Site:** https://classroom-resource.github.io/history-activities/
 
 ## Activities
 
