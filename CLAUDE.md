@@ -1,0 +1,115 @@
+# History activities: handover for Claude Code
+
+This repo holds whole-class History activities for the **interactive whiteboard**, made by Simon for Jenny's History department at CNS (City of Norwich School) and for teachers at Broadland High Ormiston Academy. Read this file before making any change.
+
+## Where things live
+
+- **GitHub organisation:** `classroom-resource`. It has two repos:
+  - `classroom-resource/history-activities` (this repo): https://classroom-resource.github.io/history-activities/
+  - `classroom-resource/computing-activities`: Simon's GCSE Computing practice pages. Not covered here.
+- **Hosting:** GitHub Pages, deploying from the `main` branch, root folder. There is no build step, and a push to `main` is live about a minute later. `.nojekyll` must stay in the root.
+- **Old copy:** `Notsofastmatey/history-activities` is an earlier copy on Simon's personal account. Don't push to it.
+- **Access:** if you can't push to `classroom-resource`, the Claude GitHub app is probably not installed on the organisation. Tell Simon; don't push anywhere else.
+
+## What's in the repo
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home page: a card for every activity, with a Broadland and a CNS button. **Must be kept up to date** (see below). |
+| `living-graph/index.html` | Living graph: reveal events one at a time, score each from −5 to +5, build the graph together |
+| `README.md` | Short public description of the site. Add each new activity to its list. |
+
+## Who uses it and how
+
+- **Teachers run activities at the front on the interactive whiteboard. Pupils don't have devices.** Design every activity as a whole-class activity the teacher drives: one thing at a time, big touch targets (at least 48px), and text readable from the back of the room (body at least 20pt equivalent; use `rem` sizes that scale with the screen, as the living graph does).
+- Pupils respond on **mini whiteboards** or by talking; the teacher records the class's answer on the board.
+- Offer a **printable handout** for books when the activity has something to write or draw, and a **Copy picture** (PNG) so the teacher can paste the result into slides or a worksheet.
+- Keyboard and clicker support: Right/Left and Page Down/Page Up move between steps.
+
+## Every activity must have
+
+### 1. A Broadland / CNS switch
+
+Every activity looks right for both schools. Copy the pattern from `living-graph/index.html`:
+
+- A two-button switch (`Broadland` | `CNS`) at the top left of the control bar, with `aria-pressed`.
+- It sets `data-school="bhoa"` or `"cns"` on `<html>`, and CSS variables change under `:root[data-school=cns]`.
+- The URL hash picks the school: `#broadland` or `#cns`. The home page links use these, so each school can be sent its own link. Otherwise the last choice is remembered in localStorage.
+- The handout and Copy picture follow the selected school.
+
+| | Broadland High | CNS Humanities |
+|---|---|---|
+| Ground | `#f3f3f3` | `#f3f3f3` |
+| Text | `#212121` | `#212121` |
+| Accent / discs / buttons | green `#008741` | blue `#2e75b6` |
+| Headings | deep green `#00642d` | navy `#1f4e79` |
+| Cards / key boxes | pale green `#d9f3d0` | white cards with blue border; pale blue `#dce9f5` key boxes |
+| Font | Aptos (fallback Segoe UI, Arial) | **Arial only** |
+| Footer | green values bar over a lime `#8cc841` stripe | none |
+| +1 challenge | text badge "+1" on deep green | the CNS +1 badge (base64 PNG `PLUS1` in `living-graph/index.html`; reuse it) |
+| Mode-of-work wording | e.g. "Mini whiteboards: … Hover… 3, 2, 1… show now." | e.g. "Whole class: on mini whiteboards … Show when asked." |
+
+Full rules: Claude artifacts "Accessible by Design" (Broadland) and "Accessible by Design (CNS Humanities)". If you can't open them, the table above and the rules below are enough.
+
+### 2. Accessible by Design
+
+- Dark text on a pale ground; nothing that relies on colour alone (add a word, shape, position or icon).
+- Text contrast at least 4.5:1; icons and borders at least 3:1.
+- Sentence case everywhere. Emphasise with **bold** only: no italics, underlining or capitals.
+- Short, numbered instructions; one action per step. Titles name the learning (the enquiry question).
+- No decoration: no emoji, clip art, gradients, shadows or animation for its own sake. One purposeful motion at most, switched off under `prefers-reduced-motion`.
+- Handouts print black on white, A4, Arial or Aptos at 12pt or more, and must survive photocopying.
+- Light and dark colour schemes both readable.
+
+### 3. Save and load for teachers
+
+Teachers build activities in the page's editor and keep them as files in their own OneDrive. Every activity has a **Save or load** dialog with:
+
+- **Download this activity** and **Download all my activities**: JSON files named from the title, e.g. `Living graph - <title>.json`.
+- **Import** (`<input type="file" accept=".json" multiple>`): reads one or many files, skips activities already present (same title and events), and never overwrites a teacher's existing work.
+- A **share code** fallback (base64 of the JSON) for computers that block downloads.
+- Downloads work on GitHub Pages through a `blob:` link. Keep the existing `window.claude?.use?.('downloads')` branch too, so the page still works if it is published as a Claude artifact.
+- **File format:** an envelope naming the activity type and version, e.g. the living graph's `{"livingGraph": 1, "activities": [ … ]}`. A new activity type gets its own key, e.g. `{"causationWeb": 1, … }`. Imports check the key and reject other files with a clear message. Clean every imported value (strings to strings, numbers clamped) and never insert it as HTML: use `textContent` or escape it.
+- Files hold the activity and the model answer, **not** class or pupil data. Class progress stays in the browser's localStorage only.
+- Each activity uses its own localStorage key, e.g. `living-graph-v2`. Bump the version only with a migration.
+- **No data leaves the browser:** no analytics, no forms, no network requests.
+
+### 4. History accuracy
+
+- Check every date, figure and name. Jenny teaches KS3, GCSE (Pearson Edexcel 1HI0, including Crime and Punishment and Weimar and Nazi Germany) and A level (AQA 7042, 1H Tsarist and Communist Russia 1855–1964).
+- Model answers are labelled as one reasonable view ("Historians disagree").
+- Built-in examples should be ready to teach and suit the topics above.
+
+### 5. Simon's teaching approach
+
+Where it fits, build in: close comparisons (and where the comparison breaks down), analogies with their limits stated, flagged misconceptions, and evidence-pack role-plays for discussion.
+
+## Rule: keep the home page cards up to date
+
+**Whenever you add, rename, move or remove an activity, update `index.html` (and the list in `README.md`) in the same commit.** A page with no card is invisible to teachers, and a broken link looks unprofessional.
+
+Each activity lives in its own folder with an `index.html`, and gets one card on the home page:
+
+```html
+<section class="card">
+  <svg …>a small, simple picture of the activity</svg>
+  <div>
+    <h2>Living graph</h2>
+    <p>One or two sentences on what the class does and what the teacher gets.</p>
+    <div class="links"><a class="btn bh" href="living-graph/#broadland">Broadland style</a><a class="btn cns" href="living-graph/#cns">CNS style</a></div>
+  </div>
+</section>
+```
+
+- Both buttons, always, with relative links ending `/#broadland` and `/#cns`.
+- Keep the home page's look; add cards only, in a sensible order.
+- The footer sentence must stay true (activities save in the browser; Save or load keeps files in OneDrive).
+
+## Definition of done
+
+1. The activity works on a 1920×1080 board and on a phone, in **both** school styles, in light and dark mode, with no console errors.
+2. Download an activity, import the file again, and confirm it comes back intact. Check that the share code also works.
+3. The handout prints cleanly on A4 (on GitHub Pages; the Claude viewer blocks printing), and Copy picture gives a readable PNG.
+4. `index.html` has a card with both links, `README.md` lists the activity, and **every** home page link opens a real page.
+5. Commit with a clear message and push to `main`. About a minute later, open the live home page and both style links, and check they load.
+6. Give Simon the two live links.
